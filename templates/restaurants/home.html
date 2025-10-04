@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Restaurants</h2>
+<div class="row">
+    {% for restaurant in restaurants %}
+    <div class="col-md-6">
+        <div class="restaurant-card">
+            {% if restaurant.image %}
+            <img src="{{ restaurant.image.url }}" alt="{{ restaurant.name }}" style="width:10%; border-radius:12px; margin-bottom:10px;">
+            {% endif %}
+            <h3><a href="{% url 'restaurant_detail' restaurant.id %}">{{ restaurant.name }}</a></h3>
+            <p>{{ restaurant.address }}</p>
+        </div>
+    </div>
+    {% empty %}
+    <p>No restaurants found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

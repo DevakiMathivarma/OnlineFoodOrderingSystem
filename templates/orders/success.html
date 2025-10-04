@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Order Successful!</h2>
+<p>Thank you, {{ order.user.username }}. Your order has been placed successfully.</p>
+<p><strong>Order ID:</strong> {{ order.id }}</p>
+<p><strong>Total Paid:</strong> ${{ order.total_price }}</p>
+<p><strong>Status:</strong> {{ order.status }}</p>
+<a href="{% url 'home' %}" class="btn btn-add">Back to Restaurants</a>
+{% endblock %}

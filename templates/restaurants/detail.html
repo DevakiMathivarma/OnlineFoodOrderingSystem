@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ restaurant.name }} - Menu</h2>
+<div class="row">
+    {% for item in menu_items %}
+    <div class="col-md-6">
+        <div class="menu-card">
+            {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.name }}" style="width:10%; border-radius:12px; margin-bottom:10px;">
+            {% endif %}
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description|truncatewords:20 }}</p>
+            <p><strong>Price: ${{ item.price }}</strong></p>
+            <a href="{% url 'add_to_cart' item.id %}" class="btn btn-add">Add to Cart</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>No menu items found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
